@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Base theme; Android 12+ splash attributes are provided in values-v31 -->
     <style name="Theme.StudyGenieAI" parent="android:Theme.Material.Light.NoActionBar" />
 </resources>

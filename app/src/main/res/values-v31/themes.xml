@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.StudyGenieAI" parent="android:Theme.Material.Light.NoActionBar">
+        <!-- Android 12+ system splash configuration -->
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_studygenie</item>
+        <item name="android:windowSplashScreenBackground">@color/splash_bg</item>
+        <item name="android:windowSplashScreenAnimationDuration">600</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+    </style>
+</resources>

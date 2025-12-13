@@ -104,6 +104,11 @@ val imageResult = model.generateContent(prompt).text
 - Back button in top bar now uses an icon (Material ArrowBack)
 - Ensured long content scrolls without hiding primary actions
 
+## 🎨 App Icon & Splash Screen
+- Custom vector app icon: `@drawable/ic_studygenie_logo` with adaptive icons `@mipmap/ic_studygenie` and `@mipmap/ic_studygenie_round`
+- Android 12+ system splash configured in `res/values-v31/themes.xml` using the adaptive icon
+- Compose SplashScreen with animated logo and title (`ui/screens/SplashScreen.kt`) shown before the main app
+
 ## ▶️ Run
 - Connect a device/emulator (minSdk 24)
 - Build and run from Android Studio
