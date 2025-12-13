@@ -1,5 +1,6 @@
 package yug.ramoliya.studygenieai.ui.screens
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -21,9 +22,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import yug.ramoliya.studygenieai.R
 
 @Composable
 fun HomeScreen(
@@ -45,8 +49,15 @@ fun HomeScreen(
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
+        Image(
+            painter = painterResource(id = R.drawable.ic_studygenie_logo),
+            contentDescription = "App Logo"
+        )
+        Spacer(modifier = Modifier.height(12.dp))
         Text(
             text = "StudyGenie AI",
+            modifier = Modifier.fillMaxWidth(),
+            textAlign = TextAlign.Center,
             style = MaterialTheme.typography.headlineLarge.copy(
                 color = Color.White,
                 fontWeight = FontWeight.ExtraBold,
@@ -56,11 +67,13 @@ fun HomeScreen(
         Spacer(modifier = Modifier.height(8.dp))
         Text(
             text = "Master more. Type less. Let AI prep your exams.",
+            modifier = Modifier.fillMaxWidth(),
+            textAlign = TextAlign.Center,
             style = MaterialTheme.typography.bodyLarge.copy(color = Color.White)
         )
         Spacer(modifier = Modifier.height(24.dp))
         HomeButton(text = "Scan Notes", onClick = onScanNotes)
-        HomeButton(text = "Add Syllabus", onClick = onAddSyllabus)
+//        HomeButton(text = "Add Syllabus", onClick = onAddSyllabus)
         HomeButton(text = "My Notes", onClick = onMyNotes)
         HomeButton(text = "Study Plan", onClick = onStudyPlan)
         HomeButton(text = "Question Bank", onClick = onQuestionBank)
@@ -78,6 +91,6 @@ private fun HomeButton(text: String, onClick: () -> Unit) {
         contentPadding = PaddingValues(vertical = 16.dp),
         colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF0D47A1))
     ) {
-        Text(text = text, color = Color.White, fontSize = 18.sp)
+        Text(text = text, color = Color.White, fontSize = 18.sp, textAlign = TextAlign.Center)
     }
 }
