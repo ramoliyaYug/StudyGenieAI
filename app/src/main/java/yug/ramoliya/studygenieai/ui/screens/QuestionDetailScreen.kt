@@ -88,7 +88,7 @@ private fun QuestionDetailCard(q: QuestionEntity) {
         Column(Modifier.padding(16.dp)) {
             Text(q.type, style = MaterialTheme.typography.labelLarge.copy(color = Color.White))
             Divider(Modifier.padding(vertical = 6.dp), color = Color.White.copy(alpha = 0.2f))
-            Text(q.question, style = MaterialTheme.typography.titleMedium.copy(color = Color.White, fontWeight = FontWeight.Bold))
+            yug.ramoliya.studygenieai.ui.components.MarkdownText(markdown = q.question, contentColor = Color.White)
             if (q.type == "MCQ" && !q.options.isNullOrBlank()) {
                 Divider(Modifier.padding(vertical = 6.dp), color = Color.White.copy(alpha = 0.2f))
                 val opts = q.options.split("|")
@@ -105,7 +105,11 @@ private fun QuestionDetailCard(q: QuestionEntity) {
             }
             Divider(Modifier.padding(vertical = 6.dp), color = Color.White.copy(alpha = 0.2f))
             Text("Answer: ${q.answer}", color = Color(0xFF00E676))
-            if (!q.explanation.isNullOrBlank()) Text("Explanation: ${q.explanation}", color = Color.White)
+            if (!q.explanation.isNullOrBlank()) {
+                            Divider(Modifier.padding(vertical = 6.dp), color = Color.White.copy(alpha = 0.2f))
+                            Text("Explanation:", style = MaterialTheme.typography.titleSmall.copy(color = Color.White))
+                            yug.ramoliya.studygenieai.ui.components.MarkdownText(markdown = q.explanation ?: "", contentColor = Color.White)
+                        }
         }
     }
 }

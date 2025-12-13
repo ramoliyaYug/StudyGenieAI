@@ -136,7 +136,7 @@ fun ScanNotesScreen(
                             Column(Modifier.padding(16.dp)) {
                                 Text("Generated Notes", color = androidx.compose.ui.graphics.Color.White, style = androidx.compose.material3.MaterialTheme.typography.titleMedium)
                                 Spacer(Modifier.height(8.dp))
-                                Text(notes, color = androidx.compose.ui.graphics.Color.White)
+                                yug.ramoliya.studygenieai.ui.components.MarkdownText(markdown = notes, contentColor = androidx.compose.ui.graphics.Color.White)
                             }
                         }
                     }

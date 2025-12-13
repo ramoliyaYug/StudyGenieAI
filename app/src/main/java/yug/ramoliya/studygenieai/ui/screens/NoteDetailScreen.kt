@@ -82,7 +82,7 @@ fun NoteDetailScreen(
                     Text(n.title, style = MaterialTheme.typography.headlineSmall.copy(color = Color.White, fontWeight = FontWeight.Bold))
                     Text(date, style = MaterialTheme.typography.labelMedium.copy(color = Color.White.copy(alpha = 0.85f)))
                     androidx.compose.material3.Divider(Modifier.padding(vertical = 12.dp), color = Color.White.copy(alpha = 0.25f))
-                    Text(n.content, color = Color.White)
+                    yug.ramoliya.studygenieai.ui.components.MarkdownText(markdown = n.content, contentColor = Color.White)
                 } else {
                     Text("Loading...", color = Color.White)
                 }

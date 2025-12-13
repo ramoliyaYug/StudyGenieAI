@@ -65,7 +65,7 @@ fun PlanDetailScreen(planId: Long, vm: PlanViewModel, onBack: () -> Unit) {
                 if (p != null) {
                     Text(p.title, style = MaterialTheme.typography.headlineSmall.copy(color = Color.White, fontWeight = FontWeight.Bold))
                     androidx.compose.material3.Divider(Modifier.padding(vertical = 12.dp), color = Color.White.copy(alpha = 0.25f))
-                    Text(p.content, color = Color.White)
+                    yug.ramoliya.studygenieai.ui.components.MarkdownText(markdown = p.content, contentColor = Color.White)
                 } else {
                     Text("Loading...", color = Color.White)
                 }

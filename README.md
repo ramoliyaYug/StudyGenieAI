@@ -104,6 +104,15 @@ val imageResult = model.generateContent(prompt).text
 - Back button in top bar now uses an icon (Material ArrowBack)
 - Ensured long content scrolls without hiding primary actions
 
+## 📝 Markdown Rendering
+- AI responses are often formatted in Markdown. The app now renders Markdown on key screens:
+  - ScanNotesScreen: the generated notes preview uses Markdown
+  - NoteDetailScreen: full note content uses Markdown
+  - PlanDetailScreen: full study plan content uses Markdown
+  - QuestionDetailScreen: question text and explanation support Markdown (MCQ options keep chip styling)
+- Supported subset: headings (#, ##, ###), bullet/numbered lists, bold (**text**), italic (*text*), inline code (`code`), fenced code blocks (```), and horizontal rules (---).
+- Implemented via a lightweight in-app renderer (`ui/components/MarkdownText.kt`) optimized for performance and readability over gradient backgrounds.
+
 ## 🎨 App Icon & Splash Screen
 - Custom vector app icon: `@drawable/ic_studygenie_logo` with adaptive icons `@mipmap/ic_studygenie` and `@mipmap/ic_studygenie_round`
 - Android 12+ system splash configured in `res/values-v31/themes.xml` using the adaptive icon
