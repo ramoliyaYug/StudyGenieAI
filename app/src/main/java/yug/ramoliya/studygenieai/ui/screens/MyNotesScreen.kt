@@ -14,6 +14,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.CalendarMonth
+import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -106,12 +109,20 @@ private fun NoteGridCard(note: NoteEntity, onOpen: () -> Unit, onDelete: () -> U
         Box(Modifier.fillMaxSize()) {
             Column(Modifier.padding(12.dp)) {
                 Text(note.title, style = MaterialTheme.typography.titleMedium.copy(color = Color.White, fontSize = 18.sp), maxLines = 1, overflow = TextOverflow.Ellipsis)
-                Text(date, style = MaterialTheme.typography.bodySmall.copy(color = Color(0xFFE0E0E0)))
+                androidx.compose.foundation.layout.Row(verticalAlignment = Alignment.CenterVertically) {
+                    Icon(imageVector = Icons.Filled.CalendarMonth, contentDescription = null, tint = Color(0xFFE0E0E0))
+                    androidx.compose.foundation.layout.Spacer(modifier = Modifier.padding(horizontal = 4.dp))
+                    Text(date, style = MaterialTheme.typography.bodySmall.copy(color = Color(0xFFE0E0E0)))
+                }
                 androidx.compose.material3.Divider(Modifier.padding(vertical = 6.dp), color = Color.White.copy(alpha = 0.2f))
                 Text(note.content.take(120) + if (note.content.length > 120) "…" else "", color = Color.White)
             }
-            TextButton(onClick = { showDialog.value = true }, modifier = Modifier.align(Alignment.TopEnd)) {
-                Text("Delete", color = Color(0xFFFF8A80))
+            IconButton(onClick = { showDialog.value = true }, modifier = Modifier.align(Alignment.TopEnd)) {
+                androidx.compose.material3.Icon(
+                    imageVector = androidx.compose.material.icons.Icons.Filled.Delete,
+                    contentDescription = "Delete note",
+                    tint = Color(0xFFFF8A80)
+                )
             }
         }
     }
