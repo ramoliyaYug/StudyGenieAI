@@ -77,6 +77,12 @@ class ScanNotesViewModel(private val notesRepository: NotesRepository, private v
 class NotesViewModel(private val notesRepository: NotesRepository) : ViewModel() {
     val notes = notesRepository.getNotes().stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
 
+    suspend fun getNote(id: Long) = notesRepository.getNote(id)
+
+    fun deleteNote(id: Long) {
+        viewModelScope.launch { notesRepository.deleteNote(id) }
+    }
+
     class Factory(private val notesRepository: NotesRepository) : ViewModelProvider.Factory {
         override fun <T : ViewModel> create(modelClass: Class<T>): T {
             return NotesViewModel(notesRepository) as T
@@ -86,6 +92,15 @@ class NotesViewModel(private val notesRepository: NotesRepository) : ViewModel()
 
 class QuestionsViewModel(private val questionsRepository: QuestionsRepository, private val notesRepository: NotesRepository) : ViewModel() {
     val allQuestions = questionsRepository.getAllQuestions().stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
+
+    fun mcqs(noteId: Long) = questionsRepository.getMcqsForNote(noteId)
+    fun shorts(noteId: Long) = questionsRepository.getShortForNote(noteId)
+
+    suspend fun getNote(noteId: Long) = notesRepository.getNote(noteId)
+
+    fun generateForNote(noteId: Long?, notes: String) {
+        viewModelScope.launch { questionsRepository.generateAndStoreQuestions(noteId, notes) }
+    }
 
     class Factory(private val questionsRepository: QuestionsRepository, private val notesRepository: NotesRepository) : ViewModelProvider.Factory {
         override fun <T : ViewModel> create(modelClass: Class<T>): T {
@@ -114,6 +129,12 @@ class PlanViewModel(private val plansRepository: PlansRepository, private val no
 
     fun createWeeklyRevision(title: String, topics: String) {
         viewModelScope.launch { plansRepository.createWeeklyRevision(title, topics) }
+    }
+
+    suspend fun getPlan(id: Long) = plansRepository.getPlan(id)
+
+    fun deletePlan(id: Long) {
+        viewModelScope.launch { plansRepository.deletePlan(id) }
     }
 
     class Factory(private val plansRepository: PlansRepository, private val notesRepository: NotesRepository) : ViewModelProvider.Factory {

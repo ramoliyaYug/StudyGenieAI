@@ -24,8 +24,7 @@ import androidx.compose.ui.unit.dp
 import yug.ramoliya.studygenieai.ui.viewmodel.PlanViewModel
 
 @Composable
-fun StudyPlanScreen(vm: PlanViewModel) {
-    val plans by vm.plans.collectAsState()
+fun StudyPlanScreen(vm: PlanViewModel, onViewPast: () -> Unit, onOpenPlan: (Long) -> Unit) {
     val (syllabus, examDate) = vm.inputState.collectAsState().value
 
     yug.ramoliya.studygenieai.ui.components.StudyGenieScaffold(
@@ -61,6 +60,9 @@ fun StudyPlanScreen(vm: PlanViewModel) {
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             item {
+                Button(onClick = onViewPast, modifier = Modifier.fillMaxWidth()) { Text("View Past Plans") }
+            }
+            item {
                 OutlinedTextField(
                     value = syllabus,
                     onValueChange = { vm.setSyllabus(it) },
@@ -76,15 +78,6 @@ fun StudyPlanScreen(vm: PlanViewModel) {
                     modifier = Modifier.fillMaxWidth(),
                     label = { Text("Exam date (optional, e.g. 2025-01-31)") }
                 )
-            }
-            items(plans) { p ->
-                Card(Modifier.fillMaxWidth()) {
-                    Column(Modifier.padding(16.dp)) {
-                        Text(p.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-                        androidx.compose.material3.Divider(Modifier.padding(vertical = 8.dp))
-                        Text(p.content)
-                    }
-                }
             }
             item { Spacer(Modifier.height(80.dp)) }
         }

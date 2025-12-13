@@ -11,6 +11,7 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -79,57 +80,69 @@ fun ScanNotesScreen(
             }
         }
     ) { innerPadding ->
-        androidx.compose.foundation.lazy.LazyColumn(
+        val gradient = androidx.compose.ui.graphics.Brush.verticalGradient(
+            colors = listOf(androidx.compose.ui.graphics.Color(0xFF00F260), androidx.compose.ui.graphics.Color(0xFF0575E6))
+        )
+        androidx.compose.foundation.layout.Box(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(innerPadding)
-                .padding(horizontal = 16.dp, vertical = 12.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
+                .background(gradient)
         ) {
-            item {
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    OutlinedButton(onClick = {
-                        picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
-                    }) { Text("Pick Image") }
-                    // TODO: Replace with CameraX preview and capture
-                    Button(enabled = image != null && !loading, onClick = { vm.generateNotesFromImage() }) {
-                        Text("Generate Notes")
-                    }
-                }
-            }
-            item {
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(200.dp),
-                    contentAlignment = Alignment.Center
-                ) {
-                    if (image != null) {
-                        Image(bitmap = image!!.asImageBitmap(), contentDescription = null)
-                    } else {
-                        Text("Image preview appears here")
-                    }
-                }
-            }
-            if (loading) {
+            androidx.compose.foundation.lazy.LazyColumn(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(innerPadding)
+                    .padding(horizontal = 16.dp, vertical = 12.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
                 item {
-                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) {
-                        CircularProgressIndicator()
-                    }
-                }
-            }
-            if (notes.isNotBlank()) {
-                item {
-                    androidx.compose.material3.Card {
-                        Column(Modifier.padding(16.dp)) {
-                            Text("Generated Notes", style = androidx.compose.material3.MaterialTheme.typography.titleMedium)
-                            Spacer(Modifier.height(8.dp))
-                            Text(notes)
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        OutlinedButton(onClick = {
+                            picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+                        }) { Text("Pick Image") }
+                        // TODO: Replace with CameraX preview and capture
+                        Button(enabled = image != null && !loading, onClick = { vm.generateNotesFromImage() }) {
+                            Text("Generate Notes")
                         }
                     }
                 }
+                item {
+                    androidx.compose.material3.Card(colors = androidx.compose.material3.CardDefaults.cardColors(containerColor = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.15f)), elevation = androidx.compose.material3.CardDefaults.cardElevation(defaultElevation = 6.dp)) {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(200.dp)
+                                .padding(8.dp),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            if (image != null) {
+                                Image(bitmap = image!!.asImageBitmap(), contentDescription = null)
+                            } else {
+                                Text("Image preview appears here", color = androidx.compose.ui.graphics.Color.White)
+                            }
+                        }
+                    }
+                }
+                if (loading) {
+                    item {
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) {
+                            CircularProgressIndicator(color = androidx.compose.ui.graphics.Color.White)
+                        }
+                    }
+                }
+                if (notes.isNotBlank()) {
+                    item {
+                        androidx.compose.material3.Card(colors = androidx.compose.material3.CardDefaults.cardColors(containerColor = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.15f)), elevation = androidx.compose.material3.CardDefaults.cardElevation(defaultElevation = 6.dp)) {
+                            Column(Modifier.padding(16.dp)) {
+                                Text("Generated Notes", color = androidx.compose.ui.graphics.Color.White, style = androidx.compose.material3.MaterialTheme.typography.titleMedium)
+                                Spacer(Modifier.height(8.dp))
+                                Text(notes, color = androidx.compose.ui.graphics.Color.White)
+                            }
+                        }
+                    }
+                }
+                item { Spacer(Modifier.height(80.dp)) }
             }
-            item { Spacer(Modifier.height(80.dp)) }
         }
     }
 }

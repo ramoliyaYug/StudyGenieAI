@@ -17,7 +17,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            StudyGenieAITheme {
+            StudyGenieAITheme(isFullScreen = true) {
                 Surface(modifier = Modifier.fillMaxSize()) {
                     AppNav()
                 }
@@ -29,7 +29,7 @@ class MainActivity : ComponentActivity() {
 @Preview(showBackground = true)
 @Composable
 fun AppPreview() {
-    StudyGenieAITheme {
+    StudyGenieAITheme(isFullScreen = true) {
         Surface(modifier = Modifier.fillMaxSize()) {
             AppNav()
         }

@@ -14,6 +14,11 @@ import yug.ramoliya.studygenieai.ui.screens.MyNotesScreen
 import yug.ramoliya.studygenieai.ui.screens.QuestionBankScreen
 import yug.ramoliya.studygenieai.ui.screens.ScanNotesScreen
 import yug.ramoliya.studygenieai.ui.screens.StudyPlanScreen
+import yug.ramoliya.studygenieai.ui.screens.NoteDetailScreen
+import yug.ramoliya.studygenieai.ui.screens.QuestionsByNoteScreen
+import yug.ramoliya.studygenieai.ui.screens.QuestionDetailScreen
+import yug.ramoliya.studygenieai.ui.screens.PastPlansScreen
+import yug.ramoliya.studygenieai.ui.screens.PlanDetailScreen
 import yug.ramoliya.studygenieai.ui.viewmodel.NotesViewModel
 import yug.ramoliya.studygenieai.ui.viewmodel.PlanViewModel
 import yug.ramoliya.studygenieai.ui.viewmodel.QuestionsViewModel
@@ -43,13 +48,47 @@ fun AppNav() {
             ScanNotesScreen(vm = scanVm, onNotesReady = { navController.navigate(NavRoutes.MY_NOTES) })
         }
         composable(NavRoutes.MY_NOTES) {
-            MyNotesScreen(vm = notesVm, onOpenNote = { /* could navigate to details if needed */ })
+            MyNotesScreen(vm = notesVm, onOpenNote = { note ->
+                navController.navigate("note_detail/${note.id}")
+            })
         }
         composable(NavRoutes.QUESTION_BANK) {
-            QuestionBankScreen(vm = questionsVm)
+            QuestionBankScreen(questionsVm = questionsVm, notesVm = notesVm, onOpenNote = { noteId ->
+                navController.navigate("questions_by_note/$noteId")
+            })
         }
         composable(NavRoutes.STUDY_PLAN) {
-            StudyPlanScreen(vm = planVm)
+            StudyPlanScreen(vm = planVm, onViewPast = { navController.navigate(NavRoutes.PAST_PLANS) }, onOpenPlan = { planId ->
+                navController.navigate("plan_detail/$planId")
+            })
+        }
+        composable("note_detail/{noteId}") { backStackEntry ->
+            val id = backStackEntry.arguments?.getString("noteId")?.toLongOrNull() ?: return@composable
+            NoteDetailScreen(noteId = id, notesVm = notesVm, onBack = { navController.popBackStack() }, onGenerateQuestions = { note ->
+                questionsVm.generateForNote(note.id, note.content)
+                navController.navigate("questions_by_note/${note.id}")
+            })
+        }
+        composable("questions_by_note/{noteId}") { backStackEntry ->
+            val id = backStackEntry.arguments?.getString("noteId")?.toLongOrNull() ?: return@composable
+            QuestionsByNoteScreen(noteId = id, questionsVm = questionsVm, notesVm = notesVm, onOpenQuestion = { index ->
+                navController.navigate("question_detail/$id/$index")
+            }, onBack = { navController.popBackStack() })
+        }
+        composable("question_detail/{noteId}/{index}") { backStackEntry ->
+            val noteId = backStackEntry.arguments?.getString("noteId")?.toLongOrNull() ?: return@composable
+            val index = backStackEntry.arguments?.getString("index")?.toIntOrNull() ?: 0
+            QuestionDetailScreen(noteId = noteId, startIndex = index, questionsVm = questionsVm, onBack = { navController.popBackStack() }, onJumpTo = { newIndex ->
+                navController.popBackStack()
+                navController.navigate("question_detail/$noteId/$newIndex")
+            })
+        }
+        composable(NavRoutes.PAST_PLANS) {
+            PastPlansScreen(vm = planVm, onOpen = { planId -> navController.navigate("plan_detail/$planId") }, onBack = { navController.popBackStack() })
+        }
+        composable("plan_detail/{planId}") { backStackEntry ->
+            val id = backStackEntry.arguments?.getString("planId")?.toLongOrNull() ?: return@composable
+            PlanDetailScreen(planId = id, vm = planVm, onBack = { navController.popBackStack() })
         }
     }
 }

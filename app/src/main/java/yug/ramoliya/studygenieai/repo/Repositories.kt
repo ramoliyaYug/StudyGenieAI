@@ -18,6 +18,11 @@ class NotesRepository(private val noteDao: NoteDao, private val gemini: GeminiSe
     suspend fun saveNote(title: String, content: String): Long =
         noteDao.insert(NoteEntity(title = title.ifBlank { "Untitled" }, content = content))
 
+    suspend fun deleteNote(id: Long) {
+        val n = noteDao.getById(id) ?: return
+        noteDao.delete(n)
+    }
+
     suspend fun generateNotesFromText(input: String): String {
         val prompt = gemini.buildTextSummarizationPrompt(input)
         return gemini.generateText(prompt)
@@ -121,6 +126,11 @@ class PlansRepository(private val planDao: StudyPlanDao, private val gemini: Gem
     fun getPlans(): Flow<List<StudyPlanEntity>> = planDao.getAll()
 
     suspend fun getPlan(id: Long) = planDao.getById(id)
+
+    suspend fun deletePlan(id: Long) {
+        val p = planDao.getById(id) ?: return
+        planDao.delete(p)
+    }
 
     suspend fun createPlan(title: String, syllabus: String, examDate: String?): Long {
         val prompt = gemini.buildStudyPlanPrompt(syllabus, examDate)
