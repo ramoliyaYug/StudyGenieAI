@@ -10,6 +10,41 @@ An AI‑powered study assistant that automates your exam prep: scan notes, summa
 - Local storage via Room (Notes, Questions, Study Plans)
 - MVVM + Coroutines + Jetpack Compose Navigation
 
+
+## 📸 Screenshots
+
+<table>
+  <tr>
+    <th>Home Screen</th>
+    <th>Splash Screen</th>
+    <th>Scan Notes</th>
+    <th>My Notes</th>
+    <th>Note Details</th>
+  </tr>
+  <tr>
+    <td><img width="180" alt="Screenshot from 2025-12-13 17-17-20" src="https://github.com/user-attachments/assets/987fb439-8739-400b-a23d-e76bab3bae9b" /></td>
+    <td><img width="180" alt="Screenshot from 2025-12-13 17-17-50" src="https://github.com/user-attachments/assets/ca4030dd-2d5e-4a21-a3fd-ec073c60c495" /></td>
+    <td><img width="180" alt="Screenshot from 2025-12-13 17-18-03" src="https://github.com/user-attachments/assets/f5e0adbc-8412-41af-8946-1872d7d17d6c" /></td>
+    <td><img width="180" alt="Screenshot from 2025-12-13 17-18-16" src="https://github.com/user-attachments/assets/2e9712d9-7619-4a99-8df7-0f73ce98ab74" /></td>
+    <td><img width="180" alt="Screenshot from 2025-12-13 17-18-22" src="https://github.com/user-attachments/assets/f7c919f6-c6d6-404d-8135-cd05a97db011" /></td>
+  </tr>
+  <tr>
+    <th>Study Plan</th>
+    <th>Weekly Revision</th>
+    <th>Past Plans</th>
+    <th>Question Bank</th>
+    <th>Question Details</th>
+  </tr>
+  <tr>
+    <td><img width="180" alt="Screenshot from 2025-12-13 17-18-31" src="https://github.com/user-attachments/assets/1fd70450-467f-4d77-9e02-58d52693d960" /></td>
+    <td><img width="180" alt="Screenshot from 2025-12-13 17-18-42" src="https://github.com/user-attachments/assets/7887bbac-c72e-4109-a758-879fa5a52497" /></td>
+    <td><img width="180" alt="Screenshot from 2025-12-13 17-18-45" src="https://github.com/user-attachments/assets/8d1d5643-34a3-4a77-9ae3-c2e26cdb7fec" /></td>
+    <td><img width="180" alt="Screenshot from 2025-12-13 17-18-56" src="https://github.com/user-attachments/assets/b6ee1d99-d7fa-4f7e-93fb-ce50ecc05dbc" /></td>
+    <td><img width="180" alt="Screenshot from 2025-12-13 17-19-00" src="https://github.com/user-attachments/assets/777a6f45-cd23-4991-808d-657a037ca968" /></td>
+  </tr>
+</table>
+
+
 ## 🚀 Features
 1. Scan Notes (Image → Study Notes)
    - Pick an image (Photo Picker) and convert to structured study notes using Gemini
